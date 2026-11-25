@@ -5,17 +5,16 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.view.animation.Animation;
 import android.view.animation.RotateAnimation;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class QiblaActivity extends AppCompatActivity implements SensorEventListener {
 
@@ -34,10 +33,7 @@ public class QiblaActivity extends AppCompatActivity implements SensorEventListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qibla);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("কিবলা কম্পাস");
-        }
+        MuslimToolbar.setup(this, "কিবলা কম্পাস");
 
         ivCompassDial = findViewById(R.id.iv_compass_dial);
         tvDegree = findViewById(R.id.tv_qibla_degree);
@@ -47,15 +43,6 @@ public class QiblaActivity extends AppCompatActivity implements SensorEventListe
             accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
             magnetometer = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
         }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     @Override

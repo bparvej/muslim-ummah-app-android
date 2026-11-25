@@ -3,15 +3,14 @@ package com.example.muslimummah.ui;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class MosqueDetailActivity extends AppCompatActivity {
 
@@ -20,10 +19,7 @@ public class MosqueDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mosque_detail);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("মসজিদ বিস্তারিত");
-        }
+        MuslimToolbar.setup(this, "মসজিদ বিস্তারিত");
 
         String name = getIntent().getStringExtra("mosque_name");
         String address = getIntent().getStringExtra("mosque_address");
@@ -42,14 +38,5 @@ public class MosqueDetailActivity extends AppCompatActivity {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriStr));
             startActivity(intent);
         });
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

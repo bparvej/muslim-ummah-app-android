@@ -4,8 +4,12 @@
 
 ---
 
-## 🌟 Key Features
+## 🌟 Key Features & Design Highlights
 
+- 🎨 **Unified Design System**:
+  - Reusable App Bar Header (`layout_app_bar.xml` / `MuslimToolbar.java`).
+  - Material Vector Icons set (`ic_back`, `ic_close`, `ic_bell`, `ic_settings`, `ic_search`, `ic_nav_*`, `ic_nafl`, `ic_adhkar`, `ic_dua`, `ic_qibla`).
+  - 18dp card radii, soft borders, 14dp rounded buttons, and Arabic pronunciation boxes (3dp Gold left border).
 - 🌐 **Runtime Language Switching**: Dynamic Bengali (`bn`) and English (`en`) support.
 - 📍 **Interactive Location Access & GPS**: Auto-detects device GPS location and updates prayer times.
 - 🕌 **Real-Time Prayer Timings, Countdown & Waqt Expiration**:
@@ -23,8 +27,6 @@
   - Real-time compass using Android `SensorManager` pointing to Qibla ($278^\circ$ WNW for Dhaka).
 - 🔑 **Profile & Sign In / Registration**:
   - User avatar, "মুসাফির ব্যবহারকারী" badge, email/phone authentication screen (`AuthActivity`).
-- 🎨 **Mosque Launcher Icon**:
-  - Vector & PNG density launcher icons (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`).
 
 ---
 

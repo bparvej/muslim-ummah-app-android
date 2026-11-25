@@ -3,31 +3,33 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/ivory"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="মাসনুন দোয়া সমূহ (Masnoon Duas)"
-        android:textColor="@color/emerald"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+    <include layout="@layout/layout_app_bar" />
 
-    <EditText
-        android:id="@+id/et_search_dua"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        android:background="#FFFFFF"
-        android:hint="দোয়া খুঁজুন..."
-        android:padding="12dp"
-        android:textSize="14sp" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_duas"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        <EditText
+            android:id="@+id/et_search_dua"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_search_bar"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="10dp"
+            android:hint="দোয়া অনুসন্ধান করুন..."
+            android:padding="12dp"
+            android:textSize="13sp" />
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_duas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </LinearLayout>
 </LinearLayout>

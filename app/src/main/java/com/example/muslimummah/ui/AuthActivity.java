@@ -1,16 +1,15 @@
 package com.example.muslimummah.ui;
 
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class AuthActivity extends AppCompatActivity {
 
@@ -19,10 +18,7 @@ public class AuthActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_auth);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("সাইন ইন / রেজিস্টার");
-        }
+        MuslimToolbar.setup(this, "সাইন ইন / রেজিস্টার");
 
         EditText etEmail = findViewById(R.id.et_auth_email);
         Button btnLogin = findViewById(R.id.btn_login_submit);
@@ -51,14 +47,5 @@ public class AuthActivity extends AppCompatActivity {
                 }
             });
         }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

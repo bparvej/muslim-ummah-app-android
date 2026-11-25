@@ -1,13 +1,12 @@
 package com.example.muslimummah.ui;
 
 import android.os.Bundle;
-import android.view.MenuItem;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class NaflPrayerActivity extends AppCompatActivity {
 
@@ -16,18 +15,6 @@ public class NaflPrayerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nafl_prayer);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("নফল নামায সমূহ");
-        }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+        MuslimToolbar.setup(this, "নফল নামায সমূহ");
     }
 }

@@ -3,57 +3,74 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="#FFFFFF"
-    android:elevation="2dp"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@drawable/bg_card"
+    android:elevation="1dp"
+    android:orientation="horizontal"
+    android:padding="12dp">
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/iv_mosque_thumb"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_quick_action_tile"
+        android:contentDescription="Mosque Thumbnail"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_mosque_foreground" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_mosque_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@id/tv_mosque_distance"
+                android:text="মসজিদের নাম"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_mosque_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="0.3 km"
+                android:textColor="@color/emerald"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
 
         <TextView
-            android:id="@+id/tv_mosque_name"
+            android:id="@+id/tv_mosque_address"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toLeftOf="@id/tv_mosque_distance"
-            android:layout_alignParentLeft="true"
-            android:text="নূরপুর সেন্ট্রাল জামে মসজিদ"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="2dp"
+            android:text="📍 ঠিকানা"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
 
         <TextView
-            android:id="@+id/tv_mosque_distance"
+            android:id="@+id/tv_next_jamaat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
-            android:background="#11075B45"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_jamaat_pill"
             android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
-            android:text="0.4 km"
+            android:paddingVertical="3dp"
+            android:text="পরবর্তী জামা'আত: যোহর ০১:১৫ PM"
             android:textColor="@color/emerald"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
-    </RelativeLayout>
-
-    <TextView
-        android:id="@+id/tv_mosque_address"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="📍 সেন্ট্রাল রোড, নূরপুর, দনিয়া, যাত্রাবাড়ী, ঢাকা"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp" />
-
-    <TextView
-        android:id="@+id/tv_next_jamaat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="🕒 পরবর্তী জামাত: আসর 04:15 PM"
-        android:textColor="@color/emerald"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+    </LinearLayout>
 
 </LinearLayout>

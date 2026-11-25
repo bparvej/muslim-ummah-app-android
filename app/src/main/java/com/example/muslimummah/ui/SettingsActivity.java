@@ -1,18 +1,17 @@
 package com.example.muslimummah.ui;
 
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
 import com.example.muslimummah.config.AppConfig;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -26,10 +25,7 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("অ্যাপ সেটিংস (Settings)");
-        }
+        MuslimToolbar.setup(this, "অ্যাপ সেটিংস");
 
         appConfig = AppConfig.getInstance(this);
 
@@ -44,15 +40,6 @@ public class SettingsActivity extends AppCompatActivity {
         loadCurrentSettings();
 
         btnSave.setOnClickListener(v -> saveSettings());
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private void loadCurrentSettings() {

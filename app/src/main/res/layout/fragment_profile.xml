@@ -9,15 +9,16 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
 
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:background="@drawable/ic_launcher_mosque_background"
+            android:background="@drawable/bg_quick_action_tile"
             android:contentDescription="Avatar"
             android:padding="16dp"
-            android:src="@drawable/ic_launcher_mosque_foreground" />
+            android:src="@drawable/ic_nav_profile" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -45,13 +46,13 @@
             android:text="সাইন ইন / রেজিস্টার"
             android:textColor="#FFFFFF" />
 
-        <!-- Settings List -->
+        <!-- Settings List Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:background="#FFFFFF"
-            android:elevation="2dp"
+            android:background="@drawable/bg_card"
+            android:elevation="1dp"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -70,7 +71,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true">
+                    android:layout_alignParentEnd="true">
 
                     <Button
                         android:id="@+id/btn_profile_lang_bn"
@@ -95,7 +96,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#11000000" />
+                android:background="@color/divider" />
 
             <RelativeLayout
                 android:id="@+id/btn_profile_location"
@@ -114,7 +115,7 @@
                     android:id="@+id/tv_profile_location_val"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:text="যাত্রাবাড়ী/দনিয়া, ঢাকা >"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
@@ -123,7 +124,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#11000000" />
+                android:background="@color/divider" />
 
             <RelativeLayout
                 android:id="@+id/btn_profile_alarms"
@@ -141,7 +142,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:text="সেট করুন >"
                     android:textColor="@color/emerald"
                     android:textSize="13sp"
@@ -151,7 +152,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#11000000" />
+                android:background="@color/divider" />
 
             <RelativeLayout
                 android:id="@+id/btn_profile_radius"
@@ -170,7 +171,7 @@
                     android:id="@+id/tv_profile_radius_val"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:text="1.0 km >"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />

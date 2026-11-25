@@ -4,10 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.MenuItem;
 import android.widget.EditText;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -15,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.muslimummah.R;
 import com.example.muslimummah.models.MasnoonDua;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,10 +30,7 @@ public class DuaLibraryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dua_library);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("মাসনুন দোয়া লাইব্রেরি");
-        }
+        MuslimToolbar.setup(this, "মাসনুন দোয়া লাইব্রেরি");
 
         etSearch = findViewById(R.id.et_search_dua);
         rvDuas = findViewById(R.id.rv_duas);
@@ -65,15 +61,6 @@ public class DuaLibraryActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable s) {}
         });
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private void populateDuas() {

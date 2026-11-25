@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="হোম" />
+
+    <item
+        android:id="@+id/nav_ibadat"
+        android:icon="@drawable/ic_nav_ibadat"
+        android:title="ইবাদত" />
+
+    <item
+        android:id="@+id/nav_mosques"
+        android:icon="@drawable/ic_nav_mosque"
+        android:title="মসজিদ" />
+
+    <item
+        android:id="@+id/nav_calendar"
+        android:icon="@drawable/ic_nav_calendar"
+        android:title="ক্যালেন্ডার" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="প্রোফাইল" />
+
+</menu>

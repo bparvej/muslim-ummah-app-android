@@ -1,14 +1,13 @@
 package com.example.muslimummah.ui;
 
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.muslimummah.R;
+import com.example.muslimummah.ui.components.MuslimToolbar;
 
 public class DuaDetailActivity extends AppCompatActivity {
 
@@ -17,10 +16,7 @@ public class DuaDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dua_detail);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("দোয়া বিস্তারিত");
-        }
+        MuslimToolbar.setup(this, "দোয়া বিস্তারিত");
 
         String title = getIntent().getStringExtra("dua_title");
         String arabic = getIntent().getStringExtra("dua_arabic");
@@ -36,17 +32,8 @@ public class DuaDetailActivity extends AppCompatActivity {
 
         if (title != null) tvTitle.setText(title);
         if (arabic != null) tvArabic.setText(arabic);
-        if (pronunciation != null) tvPronunciation.setText("বাংলা উচ্চারণ: " + pronunciation);
+        if (pronunciation != null) tvPronunciation.setText(pronunciation);
         if (translation != null) tvTranslation.setText("অর্থ: " + translation);
         if (ref != null) tvRef.setText("উৎস: " + ref);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

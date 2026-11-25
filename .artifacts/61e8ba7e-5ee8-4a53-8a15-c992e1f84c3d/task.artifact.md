@@ -1,0 +1,30 @@
+# Task Checklist: Unified Design System, Reusable App Bar & Material Vector Icons
+
+- `[/]` 1. Reusable App Bar Header Component & Material Vector Icons
+  - `[ ]` Create `res/layout/layout_app_bar.xml`
+  - `[ ]` Create `com/example/muslimummah/ui/components/MuslimToolbar.java`
+  - `[ ]` Create Material vector drawables (`ic_back.xml`, `ic_close.xml`, `ic_bell.xml`, `ic_settings.xml`, `ic_search.xml`, `ic_nav_*.xml`, `ic_nafl.xml`, `ic_adhkar.xml`, `ic_dua.xml`, `ic_qibla.xml`)
+  - `[ ]` Create reusable button drawables (`bg_button_primary.xml`, `bg_button_gold.xml`, `bg_button_outline.xml`)
+- `[ ]` 2. Refactor Sub-Activities & Layouts to Use Reusable Header & Tokens
+  - `[ ]` Update `activity_nafl_prayer.xml` & `NaflPrayerActivity.java`
+  - `[ ]` Update `activity_adhkar.xml` & `AdhkarActivity.java`
+  - `[ ]` Update `activity_restricted_times.xml` & `RestrictedTimesActivity.java`
+  - `[ ]` Update `activity_fasting.xml` & `FastingActivity.java`
+  - `[ ]` Update `activity_qibla.xml` & `QiblaActivity.java`
+  - `[ ]` Update `activity_halal_bazaar.xml` & `HalalBazaarActivity.java`
+  - `[ ]` Update `activity_auth.xml` & `AuthActivity.java`
+  - `[ ]` Update `activity_settings.xml` & `SettingsActivity.java`
+  - `[ ]` Update `activity_dua_library.xml` & `DuaLibraryActivity.java`
+  - `[ ]` Update `activity_dua_detail.xml` & `DuaDetailActivity.java`
+  - `[ ]` Update `activity_mosque_detail.xml` & `MosqueDetailActivity.java`
+- `[ ]` 3. Refactor Fragment Layouts & Navigation Bar
+  - `[ ]` Update `activity_main.xml` BottomNavigationView styling
+  - `[ ]` Update `fragment_home.xml`
+  - `[ ]` Update `fragment_ibadat.xml`
+  - `[ ]` Update `fragment_mosques.xml` & `item_mosque.xml`
+  - `[ ]` Update `fragment_calendar.xml`
+  - `[ ]` Update `fragment_profile.xml`
+- `[ ]` 4. Build & Release Verification
+  - `[ ]` Execute Gradle assembleRelease build with JDK 17
+  - `[ ]` Update `README.md` & `TECHNICAL_DOCUMENTATION.md`
+  - `[ ]` Git commit and push

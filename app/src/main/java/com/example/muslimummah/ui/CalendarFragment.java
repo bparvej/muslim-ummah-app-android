@@ -30,9 +30,11 @@ public class CalendarFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        tvGregDate = view.findViewById(R.id.tv_cal_greg);
+        tvGregDate = view.findViewById(R.id.tv_gregorian_date);
 
-        SimpleDateFormat sdf = new SimpleDateFormat("EEEE, d MMMM yyyy", Locale.forLanguageTag("bn-BD"));
-        tvGregDate.setText("ইংরেজি: " + sdf.format(new Date()));
+        if (tvGregDate != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("EEEE, d MMMM yyyy", Locale.forLanguageTag("bn-BD"));
+            tvGregDate.setText("ইংরেজি: " + sdf.format(new Date()));
+        }
     }
 }
