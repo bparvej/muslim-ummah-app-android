@@ -160,7 +160,7 @@ public class HomeFragment extends Fragment {
 
             tvStatusPill.setText("⚠️ " + makruhStatus.getReason());
             tvCurrentWaqtTitle.setText("নিষিদ্ধ সময় • নামাজ পড়া নিষেধ");
-            tvNextPrayerInfo.setText("বাকি প্রায় " + makruhStatus.getRemainingMinutes() + " মিনিট");
+            tvNextPrayerInfo.setText("নিষিদ্ধ সময় শেষ হতে বাকি প্রায় " + makruhStatus.getRemainingMinutes() + " মিনিট");
         } else {
             // Standard Emerald Green gradient
             GradientDrawable greenGradient = new GradientDrawable(
@@ -171,11 +171,11 @@ public class HomeFragment extends Fragment {
             cardNextPrayer.setBackground(greenGradient);
 
             tvStatusPill.setText("✓ ওয়াক্ত চলমান");
-            tvCurrentWaqtTitle.setText("যোহর ওয়াক্ত শুরু হয়েছে");
-            tvNextPrayerInfo.setText("পরবর্তী আসর শুরু: " + currentTimings.getAsr() + " PM");
+            tvCurrentWaqtTitle.setText("যোহর ওয়াক্ত চলমান");
+            tvNextPrayerInfo.setText("যোহর ওয়াক্ত শেষ: " + currentTimings.getAsr() + " PM • আসর শুরু: " + currentTimings.getAsr() + " PM");
         }
 
-        // Ticker countdown
+        // Ticker countdown to next prayer
         int secondsRemaining = 60 - now.get(Calendar.SECOND);
         int minsRemaining = 59 - now.get(Calendar.MINUTE);
         tvCountdown.setText(String.format(Locale.getDefault(), "00:%02d:%02d", minsRemaining, secondsRemaining));

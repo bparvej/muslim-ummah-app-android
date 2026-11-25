@@ -13,6 +13,7 @@ public class AppConfig {
     private static final String KEY_RADIUS = "key_radius_km";
     private static final String KEY_METHOD = "key_calc_method";
     private static final String KEY_AZAN_TONE = "key_azan_tone";
+    private static final String KEY_LANGUAGE = "key_selected_language";
 
     private static AppConfig instance;
     private final SharedPreferences prefs;
@@ -28,6 +29,14 @@ public class AppConfig {
             instance = new AppConfig(context);
         }
         return instance;
+    }
+
+    public String getSelectedLanguage() {
+        return prefs.getString(KEY_LANGUAGE, "bn");
+    }
+
+    public void setSelectedLanguage(String lang) {
+        prefs.edit().putString(KEY_LANGUAGE, lang).apply();
     }
 
     public double getBaseLat() {

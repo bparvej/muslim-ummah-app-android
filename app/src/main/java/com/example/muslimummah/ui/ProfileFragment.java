@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.muslimummah.R;
 import com.example.muslimummah.config.AppConfig;
+import com.example.muslimummah.utils.LocaleHelper;
 
 public class ProfileFragment extends Fragment {
 
@@ -33,6 +35,27 @@ public class ProfileFragment extends Fragment {
 
         tvLocationVal = view.findViewById(R.id.tv_profile_location_val);
         tvRadiusVal = view.findViewById(R.id.tv_profile_radius_val);
+
+        Button btnSignIn = view.findViewById(R.id.btn_profile_signin);
+        if (btnSignIn != null) {
+            btnSignIn.setOnClickListener(v -> startActivity(new Intent(requireContext(), AuthActivity.class)));
+        }
+
+        Button btnLangBn = view.findViewById(R.id.btn_profile_lang_bn);
+        if (btnLangBn != null) {
+            btnLangBn.setOnClickListener(v -> {
+                LocaleHelper.setLocale(requireContext(), "bn");
+                requireActivity().recreate();
+            });
+        }
+
+        Button btnLangEn = view.findViewById(R.id.btn_profile_lang_en);
+        if (btnLangEn != null) {
+            btnLangEn.setOnClickListener(v -> {
+                LocaleHelper.setLocale(requireContext(), "en");
+                requireActivity().recreate();
+            });
+        }
 
         view.findViewById(R.id.btn_profile_location).setOnClickListener(v -> {
             startActivity(new Intent(requireContext(), SettingsActivity.class));

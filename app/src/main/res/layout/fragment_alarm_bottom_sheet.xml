@@ -31,10 +31,49 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="প্রতিটি ওয়াক্তের জন্য অ্যালার্ম চালু করুন এবং আজানের সুর নির্বাচন করুন।"
+        android:layout_marginBottom="12dp"
+        android:text="অ্যালার্মের সময় ও আজানের সুর নির্বাচন করুন।"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
+
+    <!-- Alarm Offset Selection -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="অ্যালার্ম সতর্কবার্তা (Offset):"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/rg_alarm_offset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rb_offset_0"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="ওয়াক্ত সময়" />
+
+        <RadioButton
+            android:id="@+id/rb_offset_5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="৫ মি. আগে" />
+
+        <RadioButton
+            android:id="@+id/rb_offset_10"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="১০ মি. আগে" />
+    </RadioGroup>
 
     <!-- Fajr Row -->
     <LinearLayout
@@ -42,8 +81,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/sw_fajr"
@@ -54,8 +93,8 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="ফজর সালাত (04:52 AM)"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
@@ -67,8 +106,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/sw_dhuhr"
@@ -79,8 +118,8 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="যোহর সালাত (11:42 AM)"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
@@ -92,8 +131,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/sw_asr"
@@ -104,8 +143,8 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="আসর সালাত (02:53 PM)"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
@@ -117,8 +156,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/sw_maghrib"
@@ -129,8 +168,8 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="মাগরিব সালাত (05:15 PM)"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
@@ -142,8 +181,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
         android:background="#FFFFFF"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/sw_isha"
@@ -154,8 +193,8 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="8dp"
+            android:layout_weight="1"
             android:text="ইশা সালাত (06:32 PM)"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />

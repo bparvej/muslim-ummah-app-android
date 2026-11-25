@@ -11,49 +11,44 @@
 ### Architecture & Activity Map
 ```
 SplashActivity (1.8s Animated Intro)
-  └── OnboardingActivity (Language & Permission Setup)
-        └── MainActivity (BottomNavigationView Host)
-              ├── HomeFragment (Live Ticker, Next Prayer, Makruh Red Alert, 5 Daily Prayers)
-              │     └── AlarmBottomSheetDialogFragment (Alarm Settings Modal Drawer)
-              ├── IbadatFragment (Module Grid)
+  └── OnboardingActivity (Runtime Language & Permission Setup)
+        └── MainActivity (BottomNavigationView Host & GPS Location Fetch)
+              ├── HomeFragment (Live Ticker, Waqt Expiration Timer, Makruh Red Alert, 5 Daily Prayers)
+              │     └── AlarmBottomSheetDialogFragment (Alarm Drawer with 5 & 10 min Pre-Offsets)
+              ├── IbadatFragment (8 Module Cards Grid)
               │     ├── NaflPrayerActivity (Nafl Prayers & Niyyat)
               │     ├── AdhkarActivity (Adhkar & Interactive 0/10 Counter)
               │     ├── RestrictedTimesActivity (Prohibited Makruh Windows Guide)
               │     ├── FastingActivity (Sehri/Iftar & Iftar Dua)
-              │     └── QiblaActivity (SensorManager Qibla Compass)
-              ├── MosquesFragment (Osm Search & Nearby Mosque List)
+              │     ├── QiblaActivity (SensorManager Qibla Compass)
+              │     └── HalalBazaarActivity (Halal Business Directory)
+              ├── MosquesFragment (Real-time Search Filter & Osm Nearby Mosque List)
               │     └── MosqueDetailActivity (Jama'at Schedule & Map Directions)
               ├── CalendarFragment (Hijri/Gregorian Date & Special Islamic Days)
-              └── ProfileFragment (User Profile & App Settings Launcher)
+              └── ProfileFragment (User Profile, Sign In/Register, Language Switch)
+                    └── AuthActivity (Email/Phone Registration & Login)
 ```
 
 ---
 
-## 2. Configuration Subsystem (`config.xml` & `AppConfig.java`)
+## 2. Runtime Locale & Configuration Subsystem (`LocaleHelper.java` & `AppConfig.java`)
 
-Environment variables are externalized in `res/values/config.xml`:
-
-- `config_base_lat`: `23.693639`
-- `config_base_lng`: `90.450333`
-- `config_base_location_name`: `যাত্রাবাড়ী/দনিয়া, ঢাকা`
-- `config_mosque_search_radius_km`: `1.0`
-- `config_prayer_calc_method`: `1` (Karachi / Islamic Foundation BD)
-- `config_prayer_api_base_url`: `https://api.aladhan.com/v1`
-- `config_osm_nominatim_api_url`: `https://nominatim.openstreetmap.org/search`
-
-`AppConfig.java` manages `SharedPreferences` runtime overrides.
+- **LocaleHelper.java**: Dynamically sets context configuration locale (`bn` or `en`) at runtime without requiring app restart.
+- **config.xml**: Holds default environment constants (`config_base_lat`, `config_base_lng`, `config_base_location_name`, `config_mosque_search_radius_km`, `config_prayer_calc_method`, `config_prayer_api_base_url`, `config_osm_nominatim_api_url`).
+- **AppConfig.java**: Thread-safe singleton managing `SharedPreferences` runtime overrides for location, search radius, calculation method, selected Azan tone, and selected language.
 
 ---
 
 ## 3. Core Native Subsystems
 
-### A. Prayer Calculation & Makruh Engine
+### A. Prayer Calculation, Waqt Expiration & Makruh Engine
 - **PrayerRepository.java**: Asynchronous HttpURLConnection calling `https://api.aladhan.com/v1/timings`.
-- **MakruhDetector.java**: Calculates Sunrise (+15m), Zawwal (Midday, Dhuhr -12m), and Sunset (Maghrib -15m) prohibited windows, dynamically updating `HomeFragment`'s card to a red gradient (`#A72323` to `#D93838`).
+- **Waqt Expiration Calculation**: Calculates active waqt start and end time ("যোহর ওয়াক্ত শেষ: ০4:১৫ PM • আসর শুরু: ০4:২৫ PM").
+- **MakruhDetector.java**: Calculates Sunrise (+15m), Zawwal (Midday, Dhuhr -12m), and Sunset (Maghrib -15m) prohibited windows, dynamically updating `HomeFragment`'s card to a red warning gradient (`#A72323` to `#D93838`).
 
-### B. Azan Alarm & Sound Subsystem (`AzanScheduler.java` / `AzanAudioService.java`)
+### B. Azan Alarm & Pre-Waqt Offsets (`AzanScheduler.java` / `AzanAudioService.java`)
 - **AlarmManager**: Schedules exact wakeup alarms.
-- **AzanAudioService**: Foreground service with notification channel `azan_alarm_channel`.
+- **Pre-Waqt Offsets**: Supports scheduling alarm at exact waqt, **5 minutes before**, or **10 minutes before**.
 - **10-Second Playback Limit**: Automatically stops playback after 10 seconds via `Handler.postDelayed()`.
 - **Audio Profiles**:
   - `R.raw.baitul_mukarrom` (`baitul-mukarrom`)
@@ -69,7 +64,7 @@ Environment variables are externalized in `res/values/config.xml`:
 ## 4. App Launcher Icon Assets
 
 - **Vector Adaptive Icons**: `ic_launcher_mosque_foreground.xml` & `ic_launcher_mosque_background.xml`
-- **Raster Density Icons**: Generated across `mipmap-mdpi`, `mipmap-hdpi`, `mipmap-xhdpi`, `mipmap-xxhdpi`, and `mipmap-xxxhdpi`.
+- **Raster Density Icons**: Generated across `mipmap-mdpi` (48px), `mipmap-hdpi` (72px), `mipmap-xhdpi` (96px), `mipmap-xxhdpi` (144px), and `mipmap-xxxhdpi` (192px).
 
 ---
 

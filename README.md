@@ -1,28 +1,28 @@
 # Muslim Ummah (মুসলিম উম্মাহ) - 100% Native Java Android App
 
-**Muslim Ummah** is a 100% native Android application built using **Java** and **Android XML Layouts**. It mirrors all visual, animation, layout, and feature elements from the prototype.
+**Muslim Ummah** is a 100% native Android application built using **Java** and **Android XML Layouts**.
 
 ---
 
 ## 🌟 Key Features
 
-- 🕌 **Real-Time Prayer Timings & Countdown**:
+- 🌐 **Runtime Language Switching**: Dynamic Bengali (`bn`) and English (`en`) support.
+- 📍 **Interactive Location Access & GPS**: Auto-detects device GPS location and updates prayer times.
+- 🕌 **Real-Time Prayer Timings, Countdown & Waqt Expiration**:
   - Live 5 daily prayer timings + Sunrise and Imsak times.
-  - Live 1-second ticker countdown.
+  - Ticker countdown and Waqt expiration end time display.
 - ⚠️ **Makruh (Forbidden) Time Red Alert**:
   - Automatic detection of Sunrise, Zawwal (Midday), and Sunset prohibited windows with dynamic red alert gradient card styling.
 - 🔔 **Alarm Settings Bottom Sheet Drawer**:
-  - Recreates the web modal drawer using `BottomSheetDialogFragment`.
-  - Per-prayer toggles, custom time pickers, Azan tone selection, and 10-second test audio button.
-- 🗺️ **Nearby Mosque Finder**:
-  - OpenStreetMap (Nominatim API) location search within configurable radius.
-  - RecyclerView list with Jama'at schedules and Google Maps direction buttons.
-- 🧭 **Qibla Compass**:
+  - Toggles for Fajr, Dhuhr, Asr, Maghrib, Isha.
+  - **5 & 10 Minute Pre-Waqt Offsets**.
+  - 10-second Azan audio preview and exact alarm scheduling.
+- 📿 **8 Ibadat Module Cards**:
+  - Nafl Prayers, Adhkar & Tasbih (interactive `0/10` counter), Masnoon Dua Library, Azan Alarms, Restricted Times, Ramadan & Fasting, Sunnah Fasting, Halal Directory.
+- 🧭 **Sensor-Driven Qibla Compass**:
   - Real-time compass using Android `SensorManager` pointing to Qibla ($278^\circ$ WNW for Dhaka).
-- 📖 **Searchable Masnoon Dua Library**:
-  - Complete Duas with Arabic text, Bengali pronunciation, translation, and reference.
-- 📿 **Interactive Adhkar Counter**:
-  - Daily Adhkar cards with interactive counter button (`0/10` to `10/10`).
+- 🔑 **Profile & Sign In / Registration**:
+  - User avatar, "মুসাফির ব্যবহারকারী" badge, email/phone authentication screen (`AuthActivity`).
 - 🎨 **Mosque Launcher Icon**:
   - Vector & PNG density launcher icons (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`).
 
@@ -36,3 +36,4 @@ $env:ANDROID_PREFS_ROOT=$null
 .\gradlew assembleRelease
 ```
 - Output APK: `app/build/outputs/apk/release/app-release.apk`
+- Keystore credentials stored in `publisher.md` and `muslimummah.jks`.

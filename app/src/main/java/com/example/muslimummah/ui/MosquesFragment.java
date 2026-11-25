@@ -82,11 +82,15 @@ public class MosquesFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        tvRadiusSubtitle.setText(appConfig.getSearchRadiusKm() + " কিমি ব্যাসার্ধে অনুসন্ধান করা হচ্ছে (" + appConfig.getBaseLocationName() + ")");
+        if (tvRadiusSubtitle != null) {
+            tvRadiusSubtitle.setText(appConfig.getSearchRadiusKm() + " কিমি ব্যাসার্ধে অনুসন্ধান করা হচ্ছে (" + appConfig.getBaseLocationName() + ")");
+        }
     }
 
     private void loadMosques() {
-        tvRadiusSubtitle.setText(appConfig.getSearchRadiusKm() + " কিমি ব্যাসার্ধে অনুসন্ধান করা হচ্ছে (" + appConfig.getBaseLocationName() + ")");
+        if (tvRadiusSubtitle != null) {
+            tvRadiusSubtitle.setText(appConfig.getSearchRadiusKm() + " কিমি ব্যাসার্ধে অনুসন্ধান করা হচ্ছে (" + appConfig.getBaseLocationName() + ")");
+        }
         mosqueRepository.fetchNearbyMosques(new MosqueRepository.MosqueCallback() {
             @Override
             public void onSuccess(List<Mosque> mosques) {
@@ -112,7 +116,8 @@ public class MosquesFragment extends Fragment {
         String lower = query.toLowerCase().trim();
         List<Mosque> filtered = new ArrayList<>();
         for (Mosque m : allMosques) {
-            if (m.getName().toLowerCase().contains(lower) || m.getAddress().toLowerCase().contains(lower)) {
+            if (m.getName().toLowerCase().contains(lower) ||
+                m.getAddress().toLowerCase().contains(lower)) {
                 filtered.add(m);
             }
         }
