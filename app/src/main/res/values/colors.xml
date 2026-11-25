@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Design Tokens extracted from Brief / Prototype -->
     <color name="emerald">#075B45</color>
+    <color name="emerald_light">#0E7C63</color>
+    <color name="emerald_splash">#0A735D</color>
     <color name="gold">#D6B66D</color>
+    <color name="gold_text">#8D6D1F</color>
     <color name="ivory">#F7F5EE</color>
+    <color name="surface">#FFFFFF</color>
     <color name="text_primary">#24312D</color>
     <color name="text_secondary">#68736D</color>
-    <color name="red_alert">#D93838</color>
+    <color name="soft_tint">#14075B45</color>
+    <color name="soft_gold">#26D6B66D</color>
+    <color name="chip_bg">#E8F4F0</color>
+    <color name="chip_bg_alt">#F0F7F4</color>
+    <color name="makruh_start">#A72323</color>
+    <color name="makruh_end">#D93838</color>
+    <color name="makruh_title">#FFEB99</color>
+    <color name="toggle_off">#D7D7D7</color>
+    <color name="photo_placeholder">#E5ECE8</color>
+    <color name="divider">#0D000000</color>
 </resources>

@@ -72,13 +72,12 @@ public class HomeFragment extends Fragment {
         tvImsak = view.findViewById(R.id.tv_time_imsak);
         tvIftar = view.findViewById(R.id.tv_time_iftar);
 
-        view.findViewById(R.id.btn_action_dua).setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), DuaLibraryActivity.class));
-        });
+        view.findViewById(R.id.btn_quick_nafl).setOnClickListener(v -> startActivity(new Intent(requireContext(), NaflPrayerActivity.class)));
+        view.findViewById(R.id.btn_quick_adhkar).setOnClickListener(v -> startActivity(new Intent(requireContext(), AdhkarActivity.class)));
+        view.findViewById(R.id.btn_action_dua).setOnClickListener(v -> startActivity(new Intent(requireContext(), DuaLibraryActivity.class)));
+        view.findViewById(R.id.btn_quick_qibla).setOnClickListener(v -> startActivity(new Intent(requireContext(), QiblaActivity.class)));
 
-        view.findViewById(R.id.btn_action_settings).setOnClickListener(v -> {
-            showAlarmBottomSheet();
-        });
+        view.findViewById(R.id.btn_action_settings).setOnClickListener(v -> showAlarmBottomSheet());
 
         if (btnSettings != null) {
             btnSettings.setOnClickListener(v -> showAlarmBottomSheet());
