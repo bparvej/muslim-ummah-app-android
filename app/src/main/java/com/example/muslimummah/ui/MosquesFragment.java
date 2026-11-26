@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -28,6 +29,7 @@ public class MosquesFragment extends Fragment {
 
     private TextView tvRadiusSubtitle;
     private EditText etSearch;
+    private ImageButton btnClear;
     private RecyclerView rvMosques;
     private MosqueAdapter mosqueAdapter;
 
@@ -50,6 +52,7 @@ public class MosquesFragment extends Fragment {
 
         tvRadiusSubtitle = view.findViewById(R.id.tv_radius_subtitle);
         etSearch = view.findViewById(R.id.et_search_mosque);
+        btnClear = view.findViewById(R.id.btn_clear_search);
         rvMosques = view.findViewById(R.id.rv_mosques);
 
         rvMosques.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -63,13 +66,23 @@ public class MosquesFragment extends Fragment {
         });
         rvMosques.setAdapter(mosqueAdapter);
 
+        if (btnClear != null) {
+            btnClear.setOnClickListener(v -> {
+                if (etSearch != null) etSearch.setText("");
+            });
+        }
+
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                filterMosques(s.toString());
+                String query = s.toString();
+                if (btnClear != null) {
+                    btnClear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
+                }
+                filterMosques(query);
             }
 
             @Override

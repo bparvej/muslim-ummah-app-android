@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/ivory"
@@ -12,7 +13,7 @@
         android:paddingHorizontal="20dp"
         android:paddingVertical="16dp">
 
-        <!-- Top Header Row -->
+        <!-- Top Header Row (Web Prototype App Bar) -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,35 +22,69 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_alignParentStart="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="Logo"
+                    android:src="@drawable/ic_nav_ibadat"
+                    app:tint="@color/emerald" />
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/assalamu_alaikum"
-                    android:textColor="@color/text_primary"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tv_home_location"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="📍 যাত্রাবাড়ী/দনিয়া, ঢাকা"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="মুসলিম উম্মাহ"
+                        android:textColor="@color/emerald"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_home_location"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📍 যাত্রাবাড়ী/দনিয়া, ঢাকা"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/btn_settings_icon"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:contentDescription="Settings"
-                android:padding="6dp"
-                android:src="@android:drawable/ic_menu_preferences" />
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btn_alarm_bell"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Bell"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/emerald" />
+
+                <ImageButton
+                    android:id="@+id/btn_settings_icon"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Settings"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/emerald" />
+            </LinearLayout>
         </RelativeLayout>
 
         <!-- Date Row -->
@@ -144,16 +179,17 @@
                 android:textSize="42sp"
                 android:textStyle="bold" />
 
+            <!-- Active Waqt Start & End Time -->
             <TextView
                 android:id="@+id/tv_next_prayer_info"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="যোহর ওয়াক্ত শেষ: 04:15 PM • আসর শুরু: 04:25 PM"
+                android:text="যোহর ওয়াক্ত শুরু: 11:42 AM • শেষ: 02:53 PM"
                 android:textColor="#EEFFFFFF"
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- 5 Daily Prayers Horizontal Row -->
+        <!-- 5 Daily Prayers Horizontal Row with Emerald Highlighting -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -161,17 +197,20 @@
             android:background="@drawable/bg_card"
             android:elevation="1dp"
             android:orientation="horizontal"
-            android:padding="14dp"
+            android:padding="8dp"
             android:weightSum="5">
 
             <LinearLayout
+                android:id="@+id/layout_waqt_fajr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
 
                 <TextView
+                    android:id="@+id/tv_label_fajr"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ফজর"
@@ -190,41 +229,46 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_waqt_dhuhr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:background="@drawable/bg_active_waqt_chip"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
 
                 <TextView
+                    android:id="@+id/tv_label_dhuhr"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="যোহর"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_time_dhuhr"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_jamaat_pill"
-                    android:paddingHorizontal="6dp"
-                    android:paddingVertical="2dp"
                     android:text="11:42"
-                    android:textColor="@color/emerald"
+                    android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_waqt_asr"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
 
                 <TextView
+                    android:id="@+id/tv_label_asr"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="আসর"
@@ -243,13 +287,16 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_waqt_maghrib"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
 
                 <TextView
+                    android:id="@+id/tv_label_maghrib"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="মাগরিব"
@@ -268,13 +315,16 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layout_waqt_isha"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingVertical="6dp">
 
                 <TextView
+                    android:id="@+id/tv_label_isha"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ইশা"
@@ -361,7 +411,7 @@
                     android:background="@drawable/bg_quick_action_tile"
                     android:contentDescription="Nafl"
                     android:padding="14dp"
-                    android:src="@drawable/ic_launcher_mosque_foreground" />
+                    android:src="@drawable/ic_nafl" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -387,7 +437,7 @@
                     android:background="@drawable/bg_quick_action_tile"
                     android:contentDescription="Adhkar"
                     android:padding="14dp"
-                    android:src="@android:drawable/ic_menu_today" />
+                    android:src="@drawable/ic_adhkar" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -413,7 +463,7 @@
                     android:background="@drawable/bg_quick_action_tile"
                     android:contentDescription="Dua"
                     android:padding="14dp"
-                    android:src="@android:drawable/ic_menu_gallery" />
+                    android:src="@drawable/ic_dua" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -439,7 +489,7 @@
                     android:background="@drawable/bg_quick_action_tile"
                     android:contentDescription="Qibla"
                     android:padding="14dp"
-                    android:src="@android:drawable/ic_menu_compass" />
+                    android:src="@drawable/ic_qibla" />
 
                 <TextView
                     android:layout_width="wrap_content"

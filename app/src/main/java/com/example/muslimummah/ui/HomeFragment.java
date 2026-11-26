@@ -9,7 +9,7 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -33,8 +33,9 @@ public class HomeFragment extends Fragment {
 
     private TextView tvLocation, tvGregorianDate, tvStatusPill, tvCurrentWaqtTitle, tvCountdown, tvNextPrayerInfo;
     private TextView tvFajr, tvDhuhr, tvAsr, tvMaghrib, tvIsha, tvImsak, tvIftar;
+    private TextView tvLabelFajr, tvLabelDhuhr, tvLabelAsr, tvLabelMaghrib, tvLabelIsha;
+    private LinearLayout layoutFajr, layoutDhuhr, layoutAsr, layoutMaghrib, layoutIsha;
     private LinearLayout cardNextPrayer;
-    private ImageView btnSettings;
 
     private AppConfig appConfig;
     private PrayerRepository prayerRepository;
@@ -62,7 +63,18 @@ public class HomeFragment extends Fragment {
         tvCountdown = view.findViewById(R.id.tv_countdown);
         tvNextPrayerInfo = view.findViewById(R.id.tv_next_prayer_info);
         cardNextPrayer = view.findViewById(R.id.card_next_prayer);
-        btnSettings = view.findViewById(R.id.btn_settings_icon);
+
+        layoutFajr = view.findViewById(R.id.layout_waqt_fajr);
+        layoutDhuhr = view.findViewById(R.id.layout_waqt_dhuhr);
+        layoutAsr = view.findViewById(R.id.layout_waqt_asr);
+        layoutMaghrib = view.findViewById(R.id.layout_waqt_maghrib);
+        layoutIsha = view.findViewById(R.id.layout_waqt_isha);
+
+        tvLabelFajr = view.findViewById(R.id.tv_label_fajr);
+        tvLabelDhuhr = view.findViewById(R.id.tv_label_dhuhr);
+        tvLabelAsr = view.findViewById(R.id.tv_label_asr);
+        tvLabelMaghrib = view.findViewById(R.id.tv_label_maghrib);
+        tvLabelIsha = view.findViewById(R.id.tv_label_isha);
 
         tvFajr = view.findViewById(R.id.tv_time_fajr);
         tvDhuhr = view.findViewById(R.id.tv_time_dhuhr);
@@ -72,16 +84,22 @@ public class HomeFragment extends Fragment {
         tvImsak = view.findViewById(R.id.tv_time_imsak);
         tvIftar = view.findViewById(R.id.tv_time_iftar);
 
+        ImageButton btnBell = view.findViewById(R.id.btn_alarm_bell);
+        if (btnBell != null) {
+            btnBell.setOnClickListener(v -> showAlarmBottomSheet());
+        }
+
+        ImageButton btnSettings = view.findViewById(R.id.btn_settings_icon);
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v -> startActivity(new Intent(requireContext(), SettingsActivity.class)));
+        }
+
         view.findViewById(R.id.btn_quick_nafl).setOnClickListener(v -> startActivity(new Intent(requireContext(), NaflPrayerActivity.class)));
         view.findViewById(R.id.btn_quick_adhkar).setOnClickListener(v -> startActivity(new Intent(requireContext(), AdhkarActivity.class)));
         view.findViewById(R.id.btn_action_dua).setOnClickListener(v -> startActivity(new Intent(requireContext(), DuaLibraryActivity.class)));
         view.findViewById(R.id.btn_quick_qibla).setOnClickListener(v -> startActivity(new Intent(requireContext(), QiblaActivity.class)));
 
         view.findViewById(R.id.btn_action_settings).setOnClickListener(v -> showAlarmBottomSheet());
-
-        if (btnSettings != null) {
-            btnSettings.setOnClickListener(v -> showAlarmBottomSheet());
-        }
 
         updateUIConfig();
         loadPrayerTimings();
@@ -171,13 +189,57 @@ public class HomeFragment extends Fragment {
 
             tvStatusPill.setText("✓ ওয়াক্ত চলমান");
             tvCurrentWaqtTitle.setText("যোহর ওয়াক্ত চলমান");
-            tvNextPrayerInfo.setText("যোহর ওয়াক্ত শেষ: " + currentTimings.getAsr() + " PM • আসর শুরু: " + currentTimings.getAsr() + " PM");
+            tvNextPrayerInfo.setText("যোহর ওয়াক্ত শুরু: " + currentTimings.getDhuhr() + " AM • শেষ: " + currentTimings.getAsr() + " PM");
         }
+
+        highlightActiveWaqt("Dhuhr");
 
         // Ticker countdown to next prayer
         int secondsRemaining = 60 - now.get(Calendar.SECOND);
         int minsRemaining = 59 - now.get(Calendar.MINUTE);
         tvCountdown.setText(String.format(Locale.getDefault(), "00:%02d:%02d", minsRemaining, secondsRemaining));
+    }
+
+    private void highlightActiveWaqt(String activeWaqt) {
+        resetWaqtRowStyles();
+
+        switch (activeWaqt) {
+            case "Fajr":
+                setWaqtHighlighted(layoutFajr, tvLabelFajr, tvFajr);
+                break;
+            case "Asr":
+                setWaqtHighlighted(layoutAsr, tvLabelAsr, tvAsr);
+                break;
+            case "Maghrib":
+                setWaqtHighlighted(layoutMaghrib, tvLabelMaghrib, tvMaghrib);
+                break;
+            case "Isha":
+                setWaqtHighlighted(layoutIsha, tvLabelIsha, tvIsha);
+                break;
+            default: // Dhuhr
+                setWaqtHighlighted(layoutDhuhr, tvLabelDhuhr, tvDhuhr);
+                break;
+        }
+    }
+
+    private void resetWaqtRowStyles() {
+        setWaqtNormal(layoutFajr, tvLabelFajr, tvFajr);
+        setWaqtNormal(layoutDhuhr, tvLabelDhuhr, tvDhuhr);
+        setWaqtNormal(layoutAsr, tvLabelAsr, tvAsr);
+        setWaqtNormal(layoutMaghrib, tvLabelMaghrib, tvMaghrib);
+        setWaqtNormal(layoutIsha, tvLabelIsha, tvIsha);
+    }
+
+    private void setWaqtHighlighted(LinearLayout layout, TextView label, TextView time) {
+        if (layout != null) layout.setBackgroundResource(R.drawable.bg_active_waqt_chip);
+        if (label != null) label.setTextColor(Color.WHITE);
+        if (time != null) time.setTextColor(Color.WHITE);
+    }
+
+    private void setWaqtNormal(LinearLayout layout, TextView label, TextView time) {
+        if (layout != null) layout.setBackground(null);
+        if (label != null) label.setTextColor(Color.parseColor("#68736D"));
+        if (time != null) time.setTextColor(Color.parseColor("#075B45"));
     }
 
     @Override

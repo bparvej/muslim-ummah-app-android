@@ -1,30 +1,14 @@
-# Task Checklist: Unified Design System, Reusable App Bar & Material Vector Icons
+# Task Checklist: Web Top App Bar, Waqt Start/End Times, Emerald Waqt Highlight & Mosque Search Fix
 
-- `[/]` 1. Reusable App Bar Header Component & Material Vector Icons
-  - `[ ]` Create `res/layout/layout_app_bar.xml`
-  - `[ ]` Create `com/example/muslimummah/ui/components/MuslimToolbar.java`
-  - `[ ]` Create Material vector drawables (`ic_back.xml`, `ic_close.xml`, `ic_bell.xml`, `ic_settings.xml`, `ic_search.xml`, `ic_nav_*.xml`, `ic_nafl.xml`, `ic_adhkar.xml`, `ic_dua.xml`, `ic_qibla.xml`)
-  - `[ ]` Create reusable button drawables (`bg_button_primary.xml`, `bg_button_gold.xml`, `bg_button_outline.xml`)
-- `[ ]` 2. Refactor Sub-Activities & Layouts to Use Reusable Header & Tokens
-  - `[ ]` Update `activity_nafl_prayer.xml` & `NaflPrayerActivity.java`
-  - `[ ]` Update `activity_adhkar.xml` & `AdhkarActivity.java`
-  - `[ ]` Update `activity_restricted_times.xml` & `RestrictedTimesActivity.java`
-  - `[ ]` Update `activity_fasting.xml` & `FastingActivity.java`
-  - `[ ]` Update `activity_qibla.xml` & `QiblaActivity.java`
-  - `[ ]` Update `activity_halal_bazaar.xml` & `HalalBazaarActivity.java`
-  - `[ ]` Update `activity_auth.xml` & `AuthActivity.java`
-  - `[ ]` Update `activity_settings.xml` & `SettingsActivity.java`
-  - `[ ]` Update `activity_dua_library.xml` & `DuaLibraryActivity.java`
-  - `[ ]` Update `activity_dua_detail.xml` & `DuaDetailActivity.java`
-  - `[ ]` Update `activity_mosque_detail.xml` & `MosqueDetailActivity.java`
-- `[ ]` 3. Refactor Fragment Layouts & Navigation Bar
-  - `[ ]` Update `activity_main.xml` BottomNavigationView styling
-  - `[ ]` Update `fragment_home.xml`
-  - `[ ]` Update `fragment_ibadat.xml`
-  - `[ ]` Update `fragment_mosques.xml` & `item_mosque.xml`
-  - `[ ]` Update `fragment_calendar.xml`
-  - `[ ]` Update `fragment_profile.xml`
-- `[ ]` 4. Build & Release Verification
+- `[/]` 1. Web View Top App Bar & Active Waqt Start/End Times
+  - `[ ]` Update `fragment_home.xml` with web header layout (Logo, Title, Location badge, Bell & Settings buttons)
+  - `[ ]` Create `bg_active_waqt_chip.xml`
+  - `[ ]` Update `HomeFragment.java` with Waqt Start & End calculation and Emerald highlight
+- `[ ]` 2. Mosque Search Filter Fix & UI Upgrade
+  - `[ ]` Update `fragment_mosques.xml` search input card
+  - `[ ]` Update `MosqueAdapter.java` & `MosquesFragment.java` real-time search filter
+- `[ ]` 3. Build & Release Verification
   - `[ ]` Execute Gradle assembleRelease build with JDK 17
+  - `[ ]` Install and run on emulator via ADB
   - `[ ]` Update `README.md` & `TECHNICAL_DOCUMENTATION.md`
   - `[ ]` Git commit and push
