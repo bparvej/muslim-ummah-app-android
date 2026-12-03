@@ -45,6 +45,14 @@
             android:label="@string/settings_title" />
 
         <activity
+            android:name=".ui.AuthActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.AlemPanelActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.MosqueDetailActivity"
             android:exported="false" />
 

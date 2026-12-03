@@ -1,12 +1,11 @@
 package com.example.muslimummah.ui;
 
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.animation.Animation;
-import android.view.animation.ScaleAnimation;
-import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,16 +19,15 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        ImageView logo = findViewById(R.id.iv_splash_logo);
-        ScaleAnimation scaleAnimation = new ScaleAnimation(
-                0.8f, 1.05f, 0.8f, 1.05f,
-                Animation.RELATIVE_TO_SELF, 0.5f,
-                Animation.RELATIVE_TO_SELF, 0.5f
-        );
-        scaleAnimation.setDuration(1200);
-        scaleAnimation.setRepeatCount(Animation.REVERSE);
-        if (logo != null) {
-            logo.startAnimation(scaleAnimation);
+        TextView tvVersion = findViewById(R.id.tv_splash_version);
+        if (tvVersion != null) {
+            try {
+                PackageInfo pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+                String versionName = pInfo.versionName;
+                tvVersion.setText("v" + versionName + " (Build 1)");
+            } catch (Exception e) {
+                tvVersion.setText("v1.0.1 (Build 1)");
+            }
         }
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {

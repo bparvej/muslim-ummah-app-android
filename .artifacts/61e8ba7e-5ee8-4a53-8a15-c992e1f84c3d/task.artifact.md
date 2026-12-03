@@ -1,14 +1,21 @@
-# Task Checklist: Web Top App Bar, Waqt Start/End Times, Emerald Waqt Highlight & Mosque Search Fix
+# Task Checklist: Process Death Fix, Alem Panel, Version 1.0.1, Target SDK 36 & Play Store Release
 
-- `[/]` 1. Web View Top App Bar & Active Waqt Start/End Times
-  - `[ ]` Update `fragment_home.xml` with web header layout (Logo, Title, Location badge, Bell & Settings buttons)
-  - `[ ]` Create `bg_active_waqt_chip.xml`
-  - `[ ]` Update `HomeFragment.java` with Waqt Start & End calculation and Emerald highlight
-- `[ ]` 2. Mosque Search Filter Fix & UI Upgrade
-  - `[ ]` Update `fragment_mosques.xml` search input card
-  - `[ ]` Update `MosqueAdapter.java` & `MosquesFragment.java` real-time search filter
-- `[ ]` 3. Build & Release Verification
+- `[/]` 1. Build Configuration & Process Death Stabilization
+  - `[ ]` Update `app/build.gradle.kts` with `compileSdk = 36`, `targetSdk = 36`, `versionCode = 1`, `versionName = "1.0.1"`
+  - `[ ]` Guard async callbacks in `PrayerRepository.java` & `MosqueRepository.java`
+  - `[ ]` Guard Fragment UI callbacks and clean up handlers in `onDestroyView()`
+- `[ ]` 2. Version Display & Dynamic Waqt Clock Format
+  - `[ ]` Update `SplashActivity.java` & `activity_splash.xml` with `v1.0.1 (Build 1)`
+  - `[ ]` Update `ProfileFragment.java` & `fragment_profile.xml` with version footer
+  - `[ ]` Update `HomeFragment.java` with dynamic Waqt clock format (`Zohor started: 11:42 AM • Zohor Ends : 02:53 PM`)
+- `[ ]` 3. Alem Panel Feature ("আলেম প্যানেল - Coming Soon")
+  - `[ ]` Create `AlemPanelActivity.java` & `activity_alem_panel.xml`
+  - `[ ]` Wire "আলেম প্যানেল" card into `IbadatFragment.java` & `fragment_ibadat.xml`
+  - `[ ]` Register `AlemPanelActivity` in `AndroidManifest.xml`
+- `[ ]` 4. Documentation & Play Store Publishing File
+  - `[ ]` Create `publisher.md` with keystore details, passwords, Target SDK 36 info, Data Safety, and release guide
+  - `[ ]` Update `TECHNICAL_DOCUMENTATION.md` & `README.md`
+- `[ ]` 5. Build, Install and Run Verification
   - `[ ]` Execute Gradle assembleRelease build with JDK 17
   - `[ ]` Install and run on emulator via ADB
-  - `[ ]` Update `README.md` & `TECHNICAL_DOCUMENTATION.md`
   - `[ ]` Git commit and push

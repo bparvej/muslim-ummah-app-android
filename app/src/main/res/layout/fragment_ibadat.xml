@@ -8,7 +8,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -126,13 +127,13 @@
             android:weightSum="2">
 
             <Button
-                android:id="@+id/btn_ibadat_sunnah"
+                android:id="@+id/btn_ibadat_alem"
                 android:layout_width="0dp"
                 android:layout_height="90dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:backgroundTint="#FFFFFF"
-                android:text="☀️\nসুন্নত রোজা"
+                android:text="🎓\nআলেম প্যানেল"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />

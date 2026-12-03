@@ -49,8 +49,8 @@ public class IbadatFragment extends Fragment {
             startActivity(new Intent(requireContext(), FastingActivity.class));
         });
 
-        view.findViewById(R.id.btn_ibadat_sunnah).setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), FastingActivity.class));
+        view.findViewById(R.id.btn_ibadat_alem).setOnClickListener(v -> {
+            startActivity(new Intent(requireContext(), AlemPanelActivity.class));
         });
 
         view.findViewById(R.id.btn_ibadat_bazaar).setOnClickListener(v -> {

@@ -119,6 +119,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void updateUIConfig() {
+        if (!isAdded() || getContext() == null) return;
         tvLocation.setText("📍 " + appConfig.getBaseLocationName());
         SimpleDateFormat sdf = new SimpleDateFormat("EEEE, d MMMM yyyy", Locale.forLanguageTag("bn-BD"));
         tvGregorianDate.setText(sdf.format(new Date()));
@@ -128,17 +129,16 @@ public class HomeFragment extends Fragment {
         prayerRepository.fetchPrayerTimings(new PrayerRepository.PrayerCallback() {
             @Override
             public void onSuccess(PrayerTimings timings) {
+                if (!isAdded() || getContext() == null) return;
                 currentTimings = timings;
-                if (isAdded()) {
-                    tvFajr.setText(timings.getFajr());
-                    tvDhuhr.setText(timings.getDhuhr());
-                    tvAsr.setText(timings.getAsr());
-                    tvMaghrib.setText(timings.getMaghrib());
-                    tvIsha.setText(timings.getIsha());
-                    tvImsak.setText(timings.getImsak() + " AM");
-                    tvIftar.setText(timings.getMaghrib() + " PM");
-                    updateCountdownAndMakruhStatus();
-                }
+                tvFajr.setText(timings.getFajr());
+                tvDhuhr.setText(timings.getDhuhr());
+                tvAsr.setText(timings.getAsr());
+                tvMaghrib.setText(timings.getMaghrib());
+                tvIsha.setText(timings.getIsha());
+                tvImsak.setText(timings.getImsak() + " AM");
+                tvIftar.setText(timings.getMaghrib() + " PM");
+                updateCountdownAndMakruhStatus();
             }
 
             @Override
@@ -154,14 +154,16 @@ public class HomeFragment extends Fragment {
             @Override
             public void run() {
                 updateCountdownAndMakruhStatus();
-                tickerHandler.postDelayed(this, 1000);
+                if (tickerHandler != null) {
+                    tickerHandler.postDelayed(this, 1000);
+                }
             }
         };
         tickerHandler.post(tickerRunnable);
     }
 
     private void updateCountdownAndMakruhStatus() {
-        if (currentTimings == null) return;
+        if (!isAdded() || getContext() == null || currentTimings == null) return;
 
         Calendar now = Calendar.getInstance();
         MakruhStatus makruhStatus = MakruhDetector.checkMakruhStatus(currentTimings, now);
@@ -189,7 +191,7 @@ public class HomeFragment extends Fragment {
 
             tvStatusPill.setText("✓ ওয়াক্ত চলমান");
             tvCurrentWaqtTitle.setText("যোহর ওয়াক্ত চলমান");
-            tvNextPrayerInfo.setText("যোহর ওয়াক্ত শুরু: " + currentTimings.getDhuhr() + " AM • শেষ: " + currentTimings.getAsr() + " PM");
+            tvNextPrayerInfo.setText("Zohor started: " + currentTimings.getDhuhr() + " AM • Zohor Ends : " + currentTimings.getAsr() + " PM");
         }
 
         highlightActiveWaqt("Dhuhr");
@@ -246,6 +248,8 @@ public class HomeFragment extends Fragment {
     public void onDestroyView() {
         if (tickerHandler != null && tickerRunnable != null) {
             tickerHandler.removeCallbacks(tickerRunnable);
+            tickerHandler = null;
+            tickerRunnable = null;
         }
         super.onDestroyView();
     }
