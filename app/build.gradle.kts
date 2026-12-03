@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.muslimummah"
+    namespace = "com.bparvej.muslimummah"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.muslimummah"
+        applicationId = "com.bparvej.muslimummah"
         minSdk = 21
         targetSdk = 36
         versionCode = 1

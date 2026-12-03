@@ -92,7 +92,7 @@
             android:name=".alarm.AzanAlarmReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.example.muslimummah.ACTION_AZAN_ALARM" />
+                <action android:name="com.bparvej.muslimummah.ACTION_AZAN_ALARM" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>

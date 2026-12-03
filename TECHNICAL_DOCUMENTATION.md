@@ -8,6 +8,7 @@
 
 **Muslim Ummah** is a 100% native Android application built in **Java** targeting **Android SDK 36** using **Android XML Layouts**, **Material Components**, **SharedPreferences**, **HttpURLConnection**, **AlarmManager**, **SensorManager**, and **MediaPlayer**.
 
+- **Package Name**: `com.bparvej.muslimummah`
 - **Version**: `1.0.1` (Build `1`)
 - **Compile / Target SDK**: `36`
 
