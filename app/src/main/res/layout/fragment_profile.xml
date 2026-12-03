@@ -183,7 +183,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:gravity="center"
-            android:text="Muslim Ummah v1.0.1 (Build 1) • Target SDK 36\nবাংলাদেশের মুসলমানদের জন্য নিবেদিত ❤️"
+            android:text="Muslim Ummah v1.0.5 (Build 5) • Target SDK 36\nবাংলাদেশের मुसलमानों জন্য নিবেদিত ❤️"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 

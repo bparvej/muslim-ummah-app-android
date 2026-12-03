@@ -24,9 +24,9 @@ public class SplashActivity extends AppCompatActivity {
             try {
                 PackageInfo pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
                 String versionName = pInfo.versionName;
-                tvVersion.setText("v" + versionName + " (Build 1)");
+                tvVersion.setText("v" + versionName + " (Build 5)");
             } catch (Exception e) {
-                tvVersion.setText("v1.0.1 (Build 1)");
+                tvVersion.setText("v1.0.5 (Build 5)");
             }
         }
 
